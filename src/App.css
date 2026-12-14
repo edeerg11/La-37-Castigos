@@ -727,3 +727,230 @@ button:disabled {
     from { transform: scale(0.85); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
 }
+
+/* ---------- Menos scroll ---------- */
+.app {
+    padding-top: 10px;
+    gap: 12px;
+}
+
+h1 {
+    font-size: clamp(28px, 5vw, 36px);
+}
+
+h2 {
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.balance-card {
+    padding: 5px 14px 5px 8px;
+}
+
+.balance-chip {
+    width: 30px;
+    height: 30px;
+}
+
+.balance-value {
+    font-size: 22px;
+}
+
+.stage {
+    gap: 20px;
+    align-items: center;
+}
+
+.stage-left,
+.stage-right {
+    gap: 10px;
+}
+
+.wheel-wrapper {
+    width: min(290px, 82vw);
+    padding: 10px;
+}
+
+.table {
+    grid-auto-rows: 40px;
+}
+
+.chip {
+    width: 48px;
+    height: 48px;
+    font-size: 13px;
+}
+
+.bet-list,
+.history {
+    padding: 10px 14px;
+}
+
+.bet-list ul {
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+.bet-list li {
+    padding: 4px 10px;
+}
+
+.history-list {
+    gap: 6px;
+}
+
+.ball {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+}
+
+.ball.latest {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+}
+
+.history .history-subtitle {
+    margin-top: 10px;
+}
+
+.history-note {
+    display: none;
+}
+
+@media (min-width: 901px) {
+    .stage {
+        grid-template-columns: 290px minmax(0, 1fr);
+    }
+}
+
+/* Pantallas bajas (portátiles): un poco más pequeño todavía */
+@media (min-width: 901px) and (max-height: 800px) {
+    .wheel-wrapper {
+        width: 250px;
+    }
+
+    .table {
+        grid-auto-rows: 36px;
+    }
+
+    .oval {
+        font-size: 13px;
+    }
+
+    .chip {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* ---------- Escritorio: aprovechar toda la altura ---------- */
+@media (min-width: 901px) {
+    :root {
+        --wheel: clamp(260px, 47vh, 540px);
+        --row: clamp(38px, 6.6vh, 66px);
+    }
+
+    .app {
+        max-width: 1400px;
+        min-height: 100vh;
+        padding: 18px 20px 24px;
+        gap: 18px;
+    }
+
+    h1 {
+        font-size: clamp(32px, 4.6vh, 48px);
+    }
+
+    /* Zona central: ocupa el hueco libre y se centra en él */
+    .stage {
+        flex: 1;
+        grid-template-columns: var(--wheel) minmax(0, 1fr);
+        gap: 28px;
+        align-items: center;
+    }
+
+    .stage-right {
+        gap: calc(var(--row) * 0.4);
+    }
+
+    /* Rueda */
+    .wheel-wrapper {
+        width: var(--wheel);
+        padding: calc(var(--wheel) * 0.035);
+    }
+
+    .wheel-number {
+        font-size: calc(var(--wheel) * 0.036);
+        width: 2em;
+        margin-left: -1em;
+        padding-top: 0.5em;
+    }
+
+    .wheel-center {
+        font-size: calc(var(--wheel) * 0.085);
+    }
+
+    /* Tapete */
+    .table {
+        grid-auto-rows: var(--row);
+        grid-template-columns: calc(var(--row) * 1.25) repeat(12, minmax(38px, 1fr)) calc(var(--row) * 1.4);
+        border-radius: var(--row) 8px 8px var(--row);
+    }
+
+    .oval {
+        font-size: clamp(13px, calc(var(--row) * 0.34), 22px);
+    }
+
+    .zero .oval {
+        font-size: clamp(16px, calc(var(--row) * 0.42), 28px);
+    }
+
+    .outside-cell {
+        font-size: clamp(12px, calc(var(--row) * 0.27), 17px);
+    }
+
+    .diamond {
+        width: calc(var(--row) * 0.36);
+        height: calc(var(--row) * 0.36);
+    }
+
+    .chip-badge {
+        min-width: calc(var(--row) * 0.55);
+        height: calc(var(--row) * 0.55);
+        font-size: max(10px, calc(var(--row) * 0.2));
+    }
+
+    /* Fichas */
+    .chip {
+        width: clamp(46px, calc(var(--row) * 1.05), 70px);
+        height: clamp(46px, calc(var(--row) * 1.05), 70px);
+        font-size: clamp(13px, calc(var(--row) * 0.27), 18px);
+    }
+
+    /* Tarjetas de abajo: misma altura entre sí */
+    .extras {
+        align-items: stretch;
+    }
+
+    .bet-list,
+    .history {
+        padding: 14px 18px;
+    }
+
+    .bet-list ul {
+        max-height: 18vh;
+        overflow-y: auto;
+    }
+
+    .ball {
+        width: clamp(32px, 4.4vh, 44px);
+        height: clamp(32px, 4.4vh, 44px);
+    }
+
+    .ball.latest {
+        width: clamp(38px, 5.2vh, 52px);
+        height: clamp(38px, 5.2vh, 52px);
+    }
+}
