@@ -1,18 +1,21 @@
+// El tablero: casillas de numeros y apuestas externas, colocadas en una cuadrícula CSS
+// Cada casilla muestra una ficha con lo apostado en ella.
 import { Fragment, type ReactNode } from "react";
 import { Wheel } from "../models/Wheel";
 import type { Bet, BetType } from "../models/Bet";
 
 type BettingBoardProps = {
-    bets: Bet[];
-    onBet: (type: BetType, value: number | string) => void;
-    disabled: boolean;
+    bets: Bet[];                                              // apuestas actuales para pintar las fichas
+    onBet: (type: BetType, value: number | string) => void;  // avisa a App de que casilla se ha pulsado
+    disabled: boolean;                                        // true mientras gira la rueda
 };
 
+// Casilla de la fila de abajo (1-18, par, rombos, impar, 19-36)
 type OutsideCell = {
     key: string;
     type: BetType;
     value: number | string;
-    content: ReactNode;
+    content: ReactNode; // texto o elemento que se muestra dentro
 };
 
 const wheel = new Wheel();
@@ -28,7 +31,7 @@ const OUTSIDE: OutsideCell[] = [
     { key: "odd", type: "parity", value: "odd", content: "Impar" },
     { key: "high", type: "half", value: "high", content: "19-36" },
 ];
-
+// Color de la ficha segun el importe (de mayor a menor)
 const CHIP_COLORS = [
     { min: 200, color: "#6a2c91" },
     { min: 100, color: "#222222" },
@@ -36,7 +39,7 @@ const CHIP_COLORS = [
     { min: 20, color: "#1c8a45" },
     { min: 0, color: "#1d3fa8" },
 ];
-
+// Devuelve el color de la primera franja que cabe en el importe
 function chipColor(amount: number): string {
     const found = CHIP_COLORS.find((c) => amount >= c.min);
     const color = found ? found.color : "#1d3fa8";
@@ -45,6 +48,7 @@ function chipColor(amount: number): string {
 }
 
 function BettingBoard({ bets, onBet, disabled }: BettingBoardProps) {
+    // Ficha de una casilla, busca si hay apuesta ahi y si la hay la dibuja
     function renderChip(type: BetType, value: number | string) {
         const bet = bets.find((b) => b.type === type && b.value === value);
         let chip = null;

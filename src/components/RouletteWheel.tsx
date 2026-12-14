@@ -1,9 +1,10 @@
+// Dibuja la rueda. App calcula los grados y este componente solo los aplica (el giro lo anima el CSS)
 import { Wheel, type Color } from "../models/Wheel";
 
 type RouletteWheelProps = {
-    rotation: number;
-    lastResult: number | null;
-    spinMs: number;
+    rotation: number;           // grados totales girados
+    lastResult: number | null;  
+    spinMs: number;             // duracion del giro
 };
 
 const COLORS: Record<Color, string> = {
@@ -12,8 +13,9 @@ const COLORS: Record<Color, string> = {
     black: "#111111",
 };
 
-const STEP = 360 / Wheel.ORDER.length;
+const STEP = 360 / Wheel.ORDER.length; // grados de cada sector
 
+// Fondo de la rueda, degradado conico con un sector de color por numero
 function buildGradient(): string {
     const wheel = new Wheel();
     const parts = Wheel.ORDER.map(
@@ -24,7 +26,7 @@ function buildGradient(): string {
     return gradient;
 }
 
-const GRADIENT = buildGradient();
+const GRADIENT = buildGradient();// se calcula una sola vez
 
 function RouletteWheel({ rotation, lastResult, spinMs }: RouletteWheelProps) {
     return (

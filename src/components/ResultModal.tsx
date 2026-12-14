@@ -1,3 +1,4 @@
+// Pop-up al acabar la tirada: ganas, pierdes o recuperas (Se cierra solo a los 5 segundos)
 import { useEffect } from "react";
 import { Wheel, type Color } from "../models/Wheel";
 
@@ -12,7 +13,7 @@ type ResultModalProps = {
 };
 
 const wheel = new Wheel();
-const AUTO_CLOSE_MS = 4000;
+const AUTO_CLOSE_MS = 5000;
 
 const BG: Record<Color, string> = {
     green: "#0a7a3b",
@@ -21,12 +22,13 @@ const BG: Record<Color, string> = {
 };
 
 function ResultModal({ outcome, onClose }: ResultModalProps) {
+     // Efecto: programa el cierre automatico y lo cancela si el pop-up desaparece antes
     useEffect(() => {
         const timer = setTimeout(onClose, AUTO_CLOSE_MS);
 
         return () => clearTimeout(timer);
     }, [outcome, onClose]);
-
+    // Segun la ganancia neta se elige el tipo, el titulo y la cantidad
     let kind = "even";
     let title = "Recuperas lo apostado";
     let amount = "0";
@@ -42,7 +44,7 @@ function ResultModal({ outcome, onClose }: ResultModalProps) {
     }
 
     const color = wheel.colorOf(outcome.number);
-
+    // Clic en el fondo cierra, stopPropagation evita que cierre al pulsar dentro de la ventana
     return (
         <div className="modal-overlay" onClick={onClose}>
             <div className={`modal modal-${kind}`} onClick={(e) => e.stopPropagation()}>

@@ -1,3 +1,4 @@
+// Lista de apuestas de la ronda con boton para quitar cada una.
 import type { Bet } from "../models/Bet";
 
 type BetListProps = {
@@ -8,7 +9,7 @@ type BetListProps = {
 
 function describe(bet: Bet): string {
     let label = "";
-
+    // Switch para saber que mostrar en los mensajes cuando se escoge una apuesta
     switch (bet.type) {
         case "number":
             label = `Pleno al ${bet.value}`;

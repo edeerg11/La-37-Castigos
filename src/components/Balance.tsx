@@ -1,3 +1,4 @@
+// Marcadores de saldo y apostado. Solo pinta lo que recibe por props
 type BalanceProps = {
     balance: number;
     totalBet: number;
