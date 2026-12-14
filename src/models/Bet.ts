@@ -1,6 +1,6 @@
 import { Wheel } from "./Wheel";
 
-export type BetType = "number" | "color" | "parity" | "dozen";
+export type BetType = "number" | "color" | "parity" | "dozen" | "column" | "half";
 
 export type Bet = {
     id: string;
@@ -14,6 +14,8 @@ export const PAYOUTS: Record<BetType, number> = {
     color: 1,
     parity: 1,
     dozen: 2,
+    column: 2,
+    half: 1,
 };
 
 export function isWinner(bet: Bet, result: number): boolean {
@@ -42,11 +44,23 @@ export function isWinner(bet: Bet, result: number): boolean {
                 won = dozen === bet.value;
             }
             break;
+
+        case "column":
+            if (result !== 0) {
+                const column = result % 3 === 0 ? 3 : result % 3;
+                won = column === bet.value;
+            }
+            break;
+
+        case "half":
+            if (result !== 0) {
+                const half = result <= 18 ? "low" : "high";
+                won = half === bet.value;
+            }
+            break;
     }
 
     return won;
-
-    
 }
 
 export function payoutFor(bet: Bet, result: number): number {
@@ -64,6 +78,16 @@ export function totalPayout(bets: Bet[], result: number): number {
 
     for (const bet of bets) {
         total += payoutFor(bet, result);
+    }
+
+    return total;
+}
+
+export function totalBet(bets: Bet[]): number {
+    let total: number = 0;
+
+    for (const bet of bets) {
+        total += bet.amount;
     }
 
     return total;
